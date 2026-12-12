@@ -120,18 +120,15 @@ test("renders the popup in both themes and keeps post media hidden and paused", 
 });
 
 test("toggles each media type independently and persists across X tabs and reloads", async () => {
-	for (const [type, post] of [
+	const posts = [
 		["video", "video-post"],
 		["image", "photo-post"],
 		["gif", "gif-post"],
-	]) {
+	] as const;
+	for (const [type, post] of posts) {
 		await popup.locator(`#${type}`).uncheck();
 		await expect(root(post)).toHaveAttribute("data-cleanx-state", "visible");
-		for (const [otherType, otherPost] of [
-			["video", "video-post"],
-			["image", "photo-post"],
-			["gif", "gif-post"],
-		]) {
+		for (const [otherType, otherPost] of posts) {
 			if (otherType !== type)
 				await expect(root(otherPost)).toHaveAttribute(
 					"data-cleanx-state",
@@ -274,7 +271,7 @@ test("disables its action and popup controls away from X", async () => {
 			),
 	);
 	expect(rules).toHaveLength(1);
-	expect(rules[0].conditions[0].pageUrl).toMatchObject({
+	expect(rules[0]?.conditions[0]?.pageUrl).toMatchObject({
 		hostEquals: "x.com",
 		schemes: ["https"],
 	});
@@ -285,8 +282,11 @@ test("disables its action and popup controls away from X", async () => {
 	await expect(popup.locator("#active-state")).toHaveText("Inactive");
 	await expect(popup.getByRole("switch").first()).toBeDisabled();
 	const tabId = await background.evaluate(
-		async () =>
-			(await chrome.tabs.query({ active: true, currentWindow: true }))[0].id,
+		async () => {
+			const [active] = await chrome.tabs.query({ active: true, currentWindow: true });
+			if (active?.id === undefined) throw new Error("No active tab");
+			return active.id;
+		},
 	);
 	expect(
 		await background.evaluate((id) => chrome.action.isEnabled(id), tabId),

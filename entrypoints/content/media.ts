@@ -94,7 +94,7 @@ export function mediaOwner(root: HTMLElement): {
 	);
 	if (directPost)
 		return {
-			username: normalizeUsername(directPost.split("/")[1]),
+			username: normalizeUsername(directPost.split("/")[1] ?? ""),
 			post: directPost,
 		};
 
@@ -112,11 +112,11 @@ export function mediaOwner(root: HTMLElement): {
 					.map((link) => postPath(link.getAttribute("href")))
 					.find(Boolean) ?? null;
 			if (post)
-				return { username: normalizeUsername(post.split("/")[1]), post };
+				return { username: normalizeUsername(post.split("/")[1] ?? ""), post };
 			for (const link of links) {
 				const href = link.getAttribute("href") ?? "";
 				const match = /^\/(\w{1,15})\/?$/.exec(href);
-				if (match) return { username: normalizeUsername(match[1]), post: null };
+				if (match?.[1]) return { username: normalizeUsername(match[1]), post: null };
 			}
 			// Never inherit an outer author's whitelist when a quote header is unresolved.
 			return { username: null, post: null };

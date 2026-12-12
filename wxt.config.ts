@@ -1,7 +1,7 @@
 import { defineConfig } from "wxt";
 
 const version =
-	process.env.RELEASE_VERSION ?? process.env.npm_package_version ?? "1.0.0";
+	process.env.RELEASE_VERSION ?? process.env.npm_package_version ?? "1.0.1";
 const icons = Object.fromEntries(
 	[16, 19, 32, 38, 48, 96, 128].map((size) => [size, `icon/${size}.png`]),
 );

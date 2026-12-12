@@ -12,7 +12,7 @@ production-extension browser tests, and unit/integration tests. Coverage must
 reach 90% for statements, branches, functions, and lines. Main-branch builds
 produce a ZIP artifact after all checks pass. The ZIP budget is 100 KiB.
 
-All jobs use Node.js 22, the package's pinned pnpm version, and frozen lockfile
+All jobs use Node.js 24, the package's pinned pnpm version, and frozen lockfile
 installs. Chromium is installed only for browser tests. Coverage is uploaded as
 a GitHub artifact. Optional Codecov publishing can be enabled with the repository
 variable `CODECOV_ENABLED=true` after connecting the repository to Codecov.
